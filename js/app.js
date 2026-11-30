@@ -120,20 +120,84 @@
   $$('[data-close]').forEach((el) => el.addEventListener('click', closeModal));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
 
-  $('#contactForm').addEventListener('submit', (e) => {
+  // Umami 转化事件：安全包装，统计脚本未加载时静默失败
+  function track(event, data) {
+    if (typeof window.umami !== 'undefined' && typeof window.umami.track === 'function') {
+      window.umami.track(event, data || {});
+    }
+  }
+
+  $('#contactForm').addEventListener('submit', async (e) => {
     e.preventDefault();
+    const form = e.currentTarget;
     const name = $('#fName').value.trim();
     const email = $('#fEmail').value.trim();
     const message = $('#fMessage').value.trim();
-    const subject = encodeURIComponent('Art enquiry from ' + name);
-    const body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\n' + message);
-    window.location.href = 'mailto:' + SITE.email + '?subject=' + subject + '&body=' + body;
+    const status = $('#formStatus');
+    const btn = $('#submitBtn');
+    const t = I18N[lang];
+
+    const fallbackToMail = () => {
+      const subject = encodeURIComponent('Art enquiry from ' + name);
+      const body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\n' + message);
+      window.location.href = 'mailto:' + SITE.email + '?subject=' + subject + '&body=' + body;
+    };
+
+    // 未配置 Web3Forms key：退回 mailto（保证网站始终可用）
+    if (!SITE.web3formsKey) { track('inquiry_submit', { method: 'mailto' }); fallbackToMail(); return; }
+
+    // 蜜罐：机器人填了隐藏字段就静默丢弃
+    if (form.querySelector('[name="_gotcha"]').value) return;
+
+    btn.disabled = true;
+    status.textContent = t.formSending;
+    status.className = 'form-status sending';
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          access_key: SITE.web3formsKey,
+          name: name, email: email, message: message,
+          subject: 'New art enquiry from ' + name + ' — David and Venus'
+        })
+      });
+      const result = await res.json();
+      if (res.ok && result.success) {
+        status.textContent = t.formSuccess;
+        status.className = 'form-status success';
+        form.reset();
+        track('inquiry_submit', { method: 'web3forms' });
+      } else {
+        throw new Error('submit failed');
+      }
+    } catch (err) {
+      status.textContent = t.formError;
+      status.className = 'form-status error';
+      track('inquiry_error');
+    } finally {
+      btn.disabled = false;
+    }
   });
+
+  // 其它转化事件：语言切换、筛选、作品查看、邮箱/PayPal 点击
+  $('#langBtn').addEventListener('click', () => track('lang_switch', { lang: lang }));
+  $('#filters').addEventListener('click', (e) => {
+    const btn = e.target.closest('.filter');
+    if (btn) track('filter_use', { filter: btn.dataset.filter });
+  });
+  $('#gallery').addEventListener('click', (e) => {
+    const card = e.target.closest('.card');
+    if (card) track('artwork_view', { index: Array.from($('#gallery').children).indexOf(card) });
+  });
+  $('#emailLink').addEventListener('click', () => track('email_click'));
+  $('#paypalLink').addEventListener('click', () => track('paypal_click'));
 
   window.addEventListener('scroll', () => {
     $('#top').classList.toggle('scrolled', window.scrollY > 60);
   });
 
   $('#year').textContent = new Date().getFullYear();
+  $('#formAccessKey').value = SITE.web3formsKey || '';
   applyI18n();
 })();
