@@ -24,6 +24,10 @@ const SITE = {
   bioZh: '画家近年专注布面油画创作，作品题材横跨静物花卉、宠物肖像、人物与风景写生。其作品以写实造型为根基，注重光影与色彩的经营；笔触克制而富有温度，在写生的鲜活与静物的凝练之间取得平衡。画面不追求强烈的戏剧冲突，而以安静、明亮、带生活气息的氛围见长，适合悬挂于家居空间，也适合作为原创油画的早期收藏。本站作品均为布面油画原作，创作于 2017 至 2025年间，题材多样、面貌完整，可按空间与喜好单件收藏，亦可成组购藏，呈现一位画家持续观察生活、记录光影的成长脉络。',
   bioEn: 'The artist works in oil on canvas, his subjects ranging from floral still lifes, pets and figures to landscapes. Rooted in realist draftsmanship, his painting attends to light and colour—warm and endearing in fruit and fur, quiet and deep in night scenes and mountains—with restrained brushwork and a calm, bright, lived-in mood. All works are original, painted between 2017 and 2025; they may be collected individually or as a group, tracing his ongoing record of light and daily life.',
   email: 'davidandvenus@hotmail.com',
+  siteUrl: 'https://david-oil-paintings.pages.dev', // 部署后改成你的真实网址（canonical / OG / sitemap 用）
+  // 表单后端：去 https://web3forms.com 用邮箱免费注册，拿到 Access Key 后粘贴到这里（250 封/月免费）
+  // 留空时表单会自动退回 mailto 方式，网站不会坏
+  web3formsKey: '',
   paypalMe: 'https://www.paypal.me/yourname',
   whatsapp: '',
   instagram: '',
@@ -35,7 +39,7 @@ const SITE = {
 
 const ARTWORKS = [
   {
-    image: 'images/peach.jpg',
+    image: 'images/peach-still-life-oil-painting.jpg',
     titleZh: '红晕初绽',
     titleEn: 'First Blush',
     year: '2021',
@@ -48,7 +52,7 @@ const ARTWORKS = [
     descEn: 'Painted in a tall, narrow format, the picture opens with a peach branch entering from the upper left, its deep purple-brown limb cutting diagonally through the central axis and setting the spacing of the whole. A few peaches are set at intervals along the branch: the nearer fruit carries rouge red on its lit side, passing into pale yellow and moon white where the light falls away, while the lowest peach, deepest in tone, anchors the lower half of the canvas. The peach leaves are slender — yellow-green where the sun reaches them, sunk to a dark green in shadow — layered one behind another, their veins laid in with the brush rather than finely delineated. The background dissolves into a warm ochre ground, its dappled light and shadow answering one another, the handling loose yet restrained. Throughout, realism gives way to a painterly ease; the colour is clear and gently warm, holding the bright light of a summer afternoon. Signed lower right and dated "2021.8".'
   },
   {
-    image: 'images/lines.jpg',
+    image: 'images/abstract-colour-study-oil-painting.jpg',
     titleZh: '拾色',
     titleEn: 'Gathering Colours',
     year: '2021',
@@ -61,7 +65,7 @@ const ARTWORKS = [
     descEn: 'White lines divide the canvas into soft-gradient patches of pink-purple, blue-green, ochre and indigo — an early study of hue, value and temperature, gathering the first moments of learning to paint.'
   },
   {
-    image: 'images/rose.jpg',
+    image: 'images/crimson-rose-still-life-oil-painting.jpg',
     titleZh: '独芳',
     titleEn: 'A Single Crimson Rose',
     year: '2022',
@@ -74,7 +78,7 @@ const ARTWORKS = [
     descEn: 'A green-toned still life exploring the overlooked quiet moments in ordinary objects.'
   },
   {
-    image: 'images/backshadow.jpg',
+    image: 'images/woman-evening-portrait-oil-painting.jpg',
     titleZh: '入局',
     titleEn: 'Into the Game',
     year: '2019',
@@ -87,7 +91,7 @@ const ARTWORKS = [
     descEn: 'gainst a deep blue night, a woman in a white backless gown walks away into the scene; a piano corner and geometric walls linger in shadow as slanting light cuts across, her silent back leaving an unsolved riddle like a game of chess.'
   },
   {
-    image: 'images/butchart.jpg',
+    image: 'images/butchart-gardens-landscape-oil-painting.jpg',
     titleZh: '宝翠之春',
     titleEn: 'Spring Paths in Butchart Gardens',
     year: '2024',
@@ -100,7 +104,7 @@ const ARTWORKS = [
     descEn: 'A birds-eye view of Butchart Gardens: sweeping green lawns traced by winding white paths, rounded shrubs and tall cypresses dotted between bands of pink, red and pale-purple flowers, bright simplified forms capturing the lushness of spring.'
   },
   {
-    image: 'images/shennongxi.jpg',
+    image: 'images/shennong-stream-landscape-oil-painting.jpg',
     titleZh: '神农溪',
     titleEn: 'Shennong Stream',
     year: '2022',
@@ -126,7 +130,8 @@ const I18N = {
     contactTitle: '联系与购买', contactSub: 'Enquiries',
     contactLead: '对某幅作品感兴趣，或想定制一幅专属油画？直接发送邮件或填写下方表单，我通常在 48 小时内回复。',
     formName: '你的名字', formEmail: '电子邮箱', formMessage: '想说的话', formSubmit: '发送询价',
-    formNote: '表单会打开你的邮件客户端，请发送后确认邮件已成功发出。',
+    formNote: '我通常在 48 小时内回复。你的邮箱只用于回信，不会公开。',
+    formSending: '正在发送…', formSuccess: '✓ 已收到你的询价，我会尽快回复！', formError: '发送失败，请直接发邮件给我，谢谢。',
     directEmail: '或直接发邮件至', shippingTitle: '运输与付款',
     paypal: '通过 PayPal 付款', paypalNote: '（付款前请先邮件确认作品与运费）',
     currency: '美元', inquire: '咨询这幅作品', viewDetails: '查看详情',
@@ -145,7 +150,8 @@ const I18N = {
     contactTitle: 'Enquiries & purchase', contactSub: 'Get in touch',
     contactLead: 'Interested in a piece, or want a custom painting made for you? Send an email or use the form below. I usually reply within 48 hours.',
     formName: 'Your name', formEmail: 'Email address', formMessage: 'Your message', formSubmit: 'Send enquiry',
-    formNote: 'This form opens your email app — please make sure the message is sent.',
+    formNote: 'I usually reply within 48 hours. Your email is only used to reply to you.',
+    formSending: 'Sending…', formSuccess: '✓ Thank you — your enquiry has been sent. I will reply soon!', formError: 'Something went wrong. Please email me directly — thank you.',
     directEmail: 'Or email me directly at', shippingTitle: 'Shipping & payment',
     paypal: 'Pay with PayPal', paypalNote: '(confirm the work and shipping with me by email first)',
     currency: 'USD', inquire: 'Enquire about this work', viewDetails: 'View details',
