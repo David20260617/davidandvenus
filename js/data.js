@@ -27,7 +27,7 @@ const SITE = {
   siteUrl: 'https://david-oil-paintings.pages.dev', // 部署后改成你的真实网址（canonical / OG / sitemap 用）
   // 表单后端：去 https://web3forms.com 用邮箱免费注册，拿到 Access Key 后粘贴到这里（250 封/月免费）
   // 留空时表单会自动退回 mailto 方式，网站不会坏
-  web3formsKey: '',
+  web3formsKey: 'db1dcfd9-29bf-4488-ab88-643d8464e4c2',
   paypalMe: 'https://www.paypal.me/yourname',
   whatsapp: '',
   instagram: '',
