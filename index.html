@@ -3,11 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title data-i18n="heroTitle">Original Oil Paintings</title>
-  <meta name="description" content="Original hand-painted oil paintings by an independent artist. One-of-a-kind works, shipped worldwide from China.">
-  <meta property="og:title" content="Original Oil Paintings">
-  <meta property="og:description" content="One-of-a-kind hand-painted oil paintings.">
+  <!-- SEO: title 保持静态，勿加 data-i18n，否则会被 JS 覆盖成 "Quiet moments..." -->
+  <title>David and Venus | Original Oil Paintings</title>
+  <meta name="description" content="Original hand-painted oil paintings by David and Venus. One-of-a-kind canvas artworks — still lifes, landscapes, portraits — shipped worldwide from China.">
+  <!-- 部署后：把本页所有 https://david-oil-paintings.pages.dev 换成真实网址，并同步修改 data.js 的 siteUrl -->
+  <link rel="canonical" href="https://david-oil-paintings.pages.dev/">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="David and Venus">
+  <meta property="og:title" content="David and Venus | Original Oil Paintings">
+  <meta property="og:description" content="One-of-a-kind hand-painted original oil paintings on canvas, shipped worldwide from China.">
+  <meta property="og:url" content="https://david-oil-paintings.pages.dev/">
+  <meta property="og:image" content="https://david-oil-paintings.pages.dev/images/hero-butchart-garden-oil-painting.jpg">
+  <meta property="og:image:alt" content="Original oil painting on canvas by David and Venus">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
@@ -16,6 +25,79 @@
     /* 艺术家简介区的静态标签双语切换：只依赖 html[lang]，改 index.html 一个文件即可生效 */
     html[lang="zh"] .i18n-en, html[lang="en"] .i18n-zh { display: none; }
   </style>
+  <!-- Structured data: 6 original oil paintings (schema.org VisualArtwork) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "David and Venus",
+    "description": "Independent oil painter. Original hand-painted works on canvas — still lifes, landscapes, portraits and floral studies.",
+    "url": "https://david-oil-paintings.pages.dev/",
+    "knowsAbout": ["Oil painting", "Original art", "Still life painting", "Landscape painting"],
+    "hasPart": [
+      {
+        "@type": "VisualArtwork",
+        "name": "First Blush",
+        "image": "https://david-oil-paintings.pages.dev/images/peach-still-life-oil-painting.jpg",
+        "dateCreated": "2021",
+        "artMedium": "Oil on canvas",
+        "artform": "Still life",
+        "creator": { "@type": "Person", "name": "David and Venus" },
+        "offers": { "@type": "Offer", "price": "680", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "VisualArtwork",
+        "name": "Gathering Colours",
+        "image": "https://david-oil-paintings.pages.dev/images/abstract-colour-study-oil-painting.jpg",
+        "dateCreated": "2021",
+        "artMedium": "Oil on canvas",
+        "artform": "Abstract",
+        "creator": { "@type": "Person", "name": "David and Venus" },
+        "offers": { "@type": "Offer", "price": "720", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "VisualArtwork",
+        "name": "A Single Crimson Rose",
+        "image": "https://david-oil-paintings.pages.dev/images/crimson-rose-still-life-oil-painting.jpg",
+        "dateCreated": "2022",
+        "artMedium": "Oil on canvas",
+        "artform": "Still life",
+        "creator": { "@type": "Person", "name": "David and Venus" },
+        "offers": { "@type": "Offer", "price": "580", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "VisualArtwork",
+        "name": "Into the Game",
+        "image": "https://david-oil-paintings.pages.dev/images/woman-evening-portrait-oil-painting.jpg",
+        "dateCreated": "2019",
+        "artMedium": "Oil on canvas",
+        "artform": "Portrait",
+        "creator": { "@type": "Person", "name": "David and Venus" },
+        "offers": { "@type": "Offer", "price": "650", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "VisualArtwork",
+        "name": "Spring Paths in Butchart Gardens",
+        "image": "https://david-oil-paintings.pages.dev/images/butchart-gardens-landscape-oil-painting.jpg",
+        "dateCreated": "2024",
+        "artMedium": "Oil on canvas",
+        "artform": "Landscape",
+        "creator": { "@type": "Person", "name": "David and Venus" },
+        "offers": { "@type": "Offer", "price": "620", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "VisualArtwork",
+        "name": "Shennong Stream",
+        "image": "https://david-oil-paintings.pages.dev/images/shennong-stream-landscape-oil-painting.jpg",
+        "dateCreated": "2022",
+        "artMedium": "Oil on canvas",
+        "artform": "Landscape",
+        "creator": { "@type": "Person", "name": "David and Venus" },
+        "offers": { "@type": "Offer", "price": "780", "priceCurrency": "USD" }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <header class="site-header" id="top">
@@ -36,7 +118,7 @@
   <main>
     <section class="hero">
       <div class="hero-bg">
-        <img src="images/artwork-2.svg" alt="" aria-hidden="true">
+        <img src="images/hero-butchart-garden-oil-painting.jpg" alt="" aria-hidden="true" fetchpriority="high">
         <div class="hero-overlay"></div>
       </div>
       <div class="wrap hero-inner">
@@ -71,7 +153,7 @@
     <section class="section about" id="about">
       <div class="wrap about-inner">
         <div class="about-art">
-          <img src="images/artwork-3.svg" alt="Painting detail">
+          <img src="images/peach-still-life-oil-painting.jpg" alt="Detail of an original oil painting on canvas">
         </div>
         <div class="about-text">
           <p class="eyebrow" data-i18n="aboutSub">About</p>
@@ -95,19 +177,23 @@
         </div>
         <div class="contact-grid">
           <form class="contact-form" id="contactForm">
+            <input type="hidden" name="access_key" id="formAccessKey" value="">
+            <input type="hidden" name="subject" value="New art enquiry from David and Venus website">
+            <input type="text" name="_gotcha" class="form-gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
             <div class="field">
               <label for="fName" data-i18n="formName">Your name</label>
-              <input type="text" id="fName" required>
+              <input type="text" id="fName" name="name" required>
             </div>
             <div class="field">
               <label for="fEmail" data-i18n="formEmail">Email address</label>
-              <input type="email" id="fEmail" required>
+              <input type="email" id="fEmail" name="email" required>
             </div>
             <div class="field">
               <label for="fMessage" data-i18n="formMessage">Your message</label>
-              <textarea id="fMessage" rows="5" required></textarea>
+              <textarea id="fMessage" name="message" rows="5" required></textarea>
             </div>
-            <button type="submit" class="btn btn-primary" data-i18n="formSubmit">Send enquiry</button>
+            <button type="submit" class="btn btn-primary" id="submitBtn" data-i18n="formSubmit">Send enquiry</button>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
             <p class="form-note" data-i18n="formNote"></p>
           </form>
           <aside class="contact-info">
