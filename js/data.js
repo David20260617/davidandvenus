@@ -24,7 +24,7 @@ const SITE = {
   bioZh: '画家近年专注布面油画创作，作品题材横跨静物花卉、宠物肖像、人物与风景写生。其作品以写实造型为根基，注重光影与色彩的经营；笔触克制而富有温度，在写生的鲜活与静物的凝练之间取得平衡。画面不追求强烈的戏剧冲突，而以安静、明亮、带生活气息的氛围见长，适合悬挂于家居空间，也适合作为原创油画的早期收藏。本站作品均为布面油画原作，创作于 2017 至 2025年间，题材多样、面貌完整，可按空间与喜好单件收藏，亦可成组购藏，呈现一位画家持续观察生活、记录光影的成长脉络。',
   bioEn: 'The artist works in oil on canvas, his subjects ranging from floral still lifes, pets and figures to landscapes. Rooted in realist draftsmanship, his painting attends to light and colour—warm and endearing in fruit and fur, quiet and deep in night scenes and mountains—with restrained brushwork and a calm, bright, lived-in mood. All works are original, painted between 2017 and 2025; they may be collected individually or as a group, tracing his ongoing record of light and daily life.',
   email: 'davidandvenus@hotmail.com',
-  siteUrl: 'https://david-oil-paintings.pages.dev', // 部署后改成你的真实网址（canonical / OG / sitemap 用）
+  siteUrl: 'https://art.b22k.cn', // 部署后改成你的真实网址（canonical / OG / sitemap 用）
   // 表单后端：去 https://web3forms.com 用邮箱免费注册，拿到 Access Key 后粘贴到这里（250 封/月免费）
   // 留空时表单会自动退回 mailto 方式，网站不会坏
   web3formsKey: 'db1dcfd9-29bf-4488-ab88-643d8464e4c2',
