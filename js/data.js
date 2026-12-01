@@ -127,8 +127,8 @@ const ARTWORKS = [
   {
     "titleZh": "硕果垂藤",
     "titleEn": "Purple Beads on the Vine",
-    "sizeCm": "",
-    "sizeIn": "",
+    "sizeCm": "30 x 60 cm",
+    "sizeIn": "12 x 24 in",
     "price": 680,
     "year": "2020",
     "category": "landscape",
