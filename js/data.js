@@ -28,7 +28,9 @@ const SITE = {
   // 表单后端：去 https://web3forms.com 用邮箱免费注册，拿到 Access Key 后粘贴到这里（250 封/月免费）
   // 留空时表单会自动退回 mailto 方式，网站不会坏
   web3formsKey: 'db1dcfd9-29bf-4488-ab88-643d8464e4c2',
-  paypalMe: 'https://www.paypal.me/yourname',
+  // PayPal 收款：大陆账户通常无法开通 PayPal.me，留空会自动隐藏付款入口，全程走邮件询价。
+  // 若将来开通了 PayPal 商业按钮，把按钮链接粘到这里即可重新显示。
+  paypalMe: '',
   whatsapp: '',
   instagram: '',
   locationZh: '中国',
@@ -91,7 +93,7 @@ const ARTWORKS = [
     descEn: 'gainst a deep blue night, a woman in a white backless gown walks away into the scene; a piano corner and geometric walls linger in shadow as slanting light cuts across, her silent back leaving an unsolved riddle like a game of chess.'
   },
   {
-    image: 'images/butchart-gardens-landscape-oil-painting.jpg',
+    image: 'images/hero-butchart-garden-oil-painting.jpg',
     titleZh: '宝翠之春',
     titleEn: 'Spring Paths in Butchart Gardens',
     year: '2024',
@@ -137,6 +139,10 @@ const I18N = {
     currency: '美元', inquire: '咨询这幅作品', viewDetails: '查看详情',
     footerRights: '保留所有权利', backTop: '回到顶部',
     basedIn: '所在地',size: '尺寸', year: '年份', medium: '材质', price: '价格', priced: '价格面议',
+    trustSub: '安心收藏', trustTitle: '放心购买每一幅原作',
+    trust1Title: '7 天不满意可退', trust1Desc: '收货后 7 天内如有任何不满意，作品完好退回即全额退款。',
+    trust2Title: '专业包装 · 全程保险', trust2Desc: '美术馆级防损包装，全程运输保险，途中如有损坏由我负责。',
+    trust3Title: '随画附真品证书', trust3Desc: '每幅原作均附亲笔签名的真品证书，独一无二，值得长久珍藏。',
     close: '关闭'
   },
   en: {
@@ -157,6 +163,10 @@ const I18N = {
     currency: 'USD', inquire: 'Enquire about this work', viewDetails: 'View details',
     footerRights: 'All rights reserved', backTop: 'Back to top',
     basedIn: 'Based in',size: 'Size', year: 'Year', medium: 'Medium', price: 'Price', priced: 'Price on request',
+    trustSub: 'Collector assurance', trustTitle: 'Buy every original with confidence',
+    trust1Title: '7-day returns', trust1Desc: 'Not in love with it? Return the work in original condition within 7 days of delivery for a full refund.',
+    trust2Title: 'Safe packing, fully insured', trust2Desc: 'Museum-grade protective packing and full transit insurance — any damage on the way is my responsibility.',
+    trust3Title: 'Certificate of authenticity', trust3Desc: 'Every original comes with a hand-signed certificate — a truly one-of-a-kind work, made to be kept.',
     close: 'Close'
   }
 };
