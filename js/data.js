@@ -137,6 +137,20 @@ const ARTWORKS = [
     "medium": "布面油画 / Oil on canvas",
     "_i": 6,
     "image": "images/painting-07.jpg"
+  },
+  {
+    "titleZh": "红樱满枝",
+    "titleEn": "Crimson Beads Amid Green Leaves",
+    "sizeCm": "30 x 60 cm",
+    "sizeIn": "12 x 24 in",
+    "price": 680,
+    "year": "2020",
+    "category": "landscape",
+    "descZh": "浓绿枝叶间，樱桃缀满枝干。果实饱满莹润，深紫透红，高光剔透，鲜活欲滴。写实笔触捕捉自然光感，绿叶层次丰富，生机盎然，寓意珍贵圆满。",
+    "descEn": "Clusters of cherries hang heavy among lush foliage. The plump fruits glow with deep purple and crimson hues, with crisp highlights rendering them juicy and inviting. Executed in a realistic style, the work captures natural light and rich layers of green, brimming with vitality, a symbol of preciousness and fulfilment.",
+    "medium": "布面油画 / Oil on canvas",
+    "_i": 7,
+    "image": "images/painting-08.jpg"
   }
 ];
 
