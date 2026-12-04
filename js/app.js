@@ -71,17 +71,62 @@
     else pp.style.display = 'none';
   }
 
+  // 当前弹窗的多图列表与激活序号（切换语言/关闭时重置）
+  let modalImages = [];
+  let modalActive = 0;
+
+  function renderStage() {
+    const stage = $('#modalStage');
+    if (!stage || !modalImages.length) return;
+    const img = stage.querySelector('img');
+    img.src = modalImages[modalActive];
+    const counter = stage.querySelector('.stage-count');
+    if (counter) counter.textContent = (modalActive + 1) + ' / ' + modalImages.length;
+    $$('#modalThumbs .thumb').forEach((b, i) => {
+      b.classList.toggle('active', i === modalActive);
+      b.setAttribute('aria-pressed', i === modalActive ? 'true' : 'false');
+    });
+  }
+
   function openModal(idx) {
     const a = ARTWORKS[idx];
     const t = I18N[lang];
     const body = $('#modalBody');
+    const title = lang === 'en' ? a.titleEn : a.titleZh;
     const subject = encodeURIComponent('Enquiry: ' + a.titleEn + ' (' + a.sizeIn + ')');
     const mailBody = encodeURIComponent('Hello,\n\nI am interested in "' + a.titleEn + '" (' + a.sizeIn + ', ' + a.year + ').\n\nPlease let me know the price and shipping cost to my country.\n\nThank you.');
     const mailto = 'mailto:' + SITE.email + '?subject=' + subject + '&body=' + mailBody;
+
+    // 多图：取 images（最多 9 张），没有则回退到单张 image
+    modalImages = (Array.isArray(a.images) && a.images.length)
+      ? a.images.slice(0, 9)
+      : [a.image];
+    modalActive = 0;
+
+    // 缩略图栏（仅多图时显示）
+    const thumbsHtml = modalImages.length > 1
+      ? '<div class="modal-thumbs" id="modalThumbs" role="tablist" aria-label="' + (lang === 'en' ? 'More views' : '更多视角') + '">' +
+          modalImages.map((src, i) =>
+            '<button class="thumb' + (i === 0 ? ' active' : '') + '" type="button" role="tab" ' +
+            'aria-pressed="' + (i === 0 ? 'true' : 'false') + '" data-i="' + i + '">' +
+            '<img src="' + src + '" alt="' + title + ' ' + (i + 1) + '" loading="lazy"></button>'
+          ).join('') +
+        '</div>'
+      : '';
+
+    const counterHtml = modalImages.length > 1
+      ? '<span class="stage-count">1 / ' + modalImages.length + '</span>'
+      : '';
+
     body.innerHTML =
-      '<div class="modal-image"><img src="' + a.image + '" alt="' + (lang === 'en' ? a.titleEn : a.titleZh) + '"></div>' +
+      '<div class="modal-media">' +
+        '<div class="modal-stage" id="modalStage">' +
+          '<img src="' + modalImages[0] + '" alt="' + title + '">' + counterHtml +
+        '</div>' +
+        thumbsHtml +
+      '</div>' +
       '<div class="modal-detail">' +
-        '<h3>' + (lang === 'en' ? a.titleEn : a.titleZh) + '</h3>' +
+        '<h3>' + title + '</h3>' +
         '<div class="modal-year">' + a.year + '</div>' +
         '<p class="modal-desc">' + (lang === 'en' ? a.descEn : a.descZh) + '</p>' +
         '<div class="spec-row"><span>' + t.size + '</span><span>' + (lang === 'en' ? a.sizeIn : a.sizeCm) + '</span></div>' +
@@ -90,6 +135,15 @@
         '<div class="modal-price">' + priceLabel(a) + '</div>' +
         '<a class="btn btn-primary" href="' + mailto + '">' + t.inquire + '</a>' +
       '</div>';
+
+    // 点击缩略图切换大图（事件委托，避免重复绑定）
+    $$('#modalThumbs .thumb').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        modalActive = parseInt(btn.getAttribute('data-i'), 10);
+        renderStage();
+      });
+    });
+
     $('#modal').hidden = false;
     document.body.style.overflow = 'hidden';
   }
