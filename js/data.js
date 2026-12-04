@@ -2,7 +2,10 @@
    作品数据 —— 你只需要修改这个文件就能换上自己的作品
    ============================================================
    每幅画一个对象，字段说明：
-   image      图片路径（放到 images/ 目录，或填完整网址）
+   image      封面图（列表卡片 + 详情默认大图）
+   images     【可选】多角度照片数组，最多 9 张，路径放 images/ 或填完整网址。
+              第 1 张为默认大图；不填则详情只显示 image 一张，无缩略图栏。
+              例："images": ["images/a-1.jpg", "images/a-2.jpg", "images/a-3.jpg"]
    titleZh    中文标题
    titleEn    英文标题
    year       创作年份
@@ -42,6 +45,12 @@ const SITE = {
 const ARTWORKS = [
   {
     "image": "images/peach-still-life-oil-painting.jpg",
+    "images": [
+      "images/peach-still-life-oil-painting.jpg",
+      "images/peach-still-life-detail-1.jpg",
+      "images/peach-still-life-detail-2.jpg",
+      "images/peach-still-life-detail-3.jpg"
+    ],
     "titleZh": "红晕初绽",
     "titleEn": "First Blush",
     "year": "2021",
@@ -56,6 +65,7 @@ const ARTWORKS = [
   },
   {
     "image": "images/abstract-colour-study-oil-painting.jpg",
+    "images": ["images/abstract-colour-study-oil-painting.jpg"],
     "titleZh": "拾色",
     "titleEn": "Gathering Colours",
     "year": "2021",
@@ -70,6 +80,7 @@ const ARTWORKS = [
   },
   {
     "image": "images/crimson-rose-still-life-oil-painting.jpg",
+    "images": ["images/crimson-rose-still-life-oil-painting.jpg"],
     "titleZh": "独芳",
     "titleEn": "A Single Crimson Rose",
     "year": "2022",
@@ -84,6 +95,7 @@ const ARTWORKS = [
   },
   {
     "image": "images/woman-evening-portrait-oil-painting.jpg",
+    "images": ["images/woman-evening-portrait-oil-painting.jpg"],
     "titleZh": "入局",
     "titleEn": "Into the Game",
     "year": "2019",
@@ -98,6 +110,7 @@ const ARTWORKS = [
   },
   {
     "image": "images/hero-butchart-garden-oil-painting.jpg",
+    "images": ["images/hero-butchart-garden-oil-painting.jpg"],
     "titleZh": "宝翠之春",
     "titleEn": "Spring Paths in Butchart Gardens",
     "year": "2024",
@@ -112,6 +125,7 @@ const ARTWORKS = [
   },
   {
     "image": "images/shennong-stream-landscape-oil-painting.jpg",
+    "images": ["images/shennong-stream-landscape-oil-painting.jpg"],
     "titleZh": "神农溪",
     "titleEn": "Shennong Stream",
     "year": "2022",
@@ -136,7 +150,8 @@ const ARTWORKS = [
     "descEn": "Sunlight filters through grapevines, with plump clusters hanging from the branches. The grapes show rich tonal shifts, ranging from pale pink and lime yellow to deep violet. Lush green leaves stand out against the bright blue sky. Painted in a delicate realistic style, this work captures a lively pastoral scene, symbolizing abundance and good harvest.",
     "medium": "布面油画 / Oil on canvas",
     "_i": 6,
-    "image": "images/painting-07.jpg"
+    "image": "images/painting-07.jpg",
+    "images": ["images/painting-07.jpg"]
   },
   {
     "titleZh": "红樱满枝",
@@ -150,7 +165,8 @@ const ARTWORKS = [
     "descEn": "Clusters of cherries hang heavy among lush foliage. The plump fruits glow with deep purple and crimson hues, with crisp highlights rendering them juicy and inviting. Executed in a realistic style, the work captures natural light and rich layers of green, brimming with vitality, a symbol of preciousness and fulfilment.",
     "medium": "布面油画 / Oil on canvas",
     "_i": 7,
-    "image": "images/painting-08.jpg"
+    "image": "images/painting-08.jpg",
+    "images": ["images/painting-08.jpg"]
   }
 ];
 
