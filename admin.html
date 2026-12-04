@@ -1,14 +1,15 @@
 <!DOCTYPE html>
-<html lang="zh">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="画册管理">
-<meta name="theme-color" content="#1b1b19">
-<title>画册管理 · 手机端</title>
-<style>
+<html data-page-node-id="KfThS0bHfqOz8JgiV4ggI9" lang="zh">
+<head data-page-node-id="LJOZIjkynaUOPjeSLEkvwp">
+<script data-page-node-id="edqksEFCjbyyyrYOqmRiKH" src="/page/page_comm/inject.js"></script>
+<meta data-page-node-id="cQ7dGPxEBGMeUOF7TZ4kjK" charset="utf-8">
+<meta data-page-node-id="vSzeOPeVKDYGX9uOf2IOfM" content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport">
+<meta data-page-node-id="dE3597LSb6kqrtH5oD43XW" content="yes" name="apple-mobile-web-app-capable">
+<meta data-page-node-id="kKu5P0opzKTO1erFlaeQ9W" content="black-translucent" name="apple-mobile-web-app-status-bar-style">
+<meta data-page-node-id="ZTo1tsSSTbz5wtO174BsLS" content="画册管理" name="apple-mobile-web-app-title">
+<meta data-page-node-id="ZsxQcoRDwhNgvmSlTx1e3l" content="#1b1b19" name="theme-color">
+<title data-page-node-id="4CH92NY5k3A2UBASzyQhvv" data-pnid-children="hVJNTtWxyUvtNMyCVuPqd0">画册管理 · 手机端</title>
+<style data-page-node-id="KFLD48IkTXPkqwRzRvKv27" data-pnid-children="rSJd2OeXVzP5jgQNzfNpvh">
   :root{
     --bg:#f6f4ef; --surface:#fffdf8; --ink:#1b1b19; --soft:#6b6a64;
     --line:#e2ded3; --accent:#9a6b3f; --danger:#b4443c; --ok:#3d7a55;
@@ -96,6 +97,19 @@
   .photo-pick .side p{font-size:12px; color:var(--soft); margin:0 0 10px}
   input[type=file]{display:none}
 
+  /* 多图管理 */
+  .photo-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:4px 0 14px}
+  .photo-slot{position:relative; aspect-ratio:1/1; border:1px solid var(--line); border-radius:11px; overflow:hidden; background:#efece4; display:flex; align-items:center; justify-content:center}
+  .photo-slot img{width:100%; height:100%; object-fit:cover}
+  .photo-slot .cover-tag{position:absolute; left:0; top:0; background:var(--accent); color:#fff; font-size:10px; padding:2px 7px; border-bottom-right-radius:8px}
+  .photo-slot .idx{position:absolute; right:5px; bottom:5px; background:rgba(27,27,25,.6); color:#fff; font-size:10px; width:18px; height:18px; border-radius:50%; display:flex; align-items:center; justify-content:center}
+  .photo-slot .del{position:absolute; right:4px; top:4px; width:24px; height:24px; border-radius:50%; background:rgba(180,68,60,.92); color:#fff; border:none; font-size:16px; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center}
+  .photo-slot .set-cover{position:absolute; left:4px; bottom:4px; background:rgba(255,255,255,.92); color:var(--ink); border:1px solid var(--line); border-radius:7px; font-size:10px; padding:2px 6px; cursor:pointer}
+  .photo-add{aspect-ratio:1/1; border:1px dashed #cfc8b8; border-radius:11px; background:#faf7f0; color:var(--soft); font-size:13px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; cursor:pointer}
+  .photo-add .plus{font-size:26px; line-height:1; color:var(--accent)}
+  .photo-add:disabled{opacity:.45; cursor:not-allowed}
+  .photo-tip{font-size:12px; color:var(--soft); margin:0 0 12px}
+
   .status{
     position:fixed; left:0; right:0; bottom:0; z-index:20; padding:14px 18px calc(14px + env(safe-area-inset-bottom));
     background:rgba(27,27,25,.94); color:#fff; font-size:14px; display:none; text-align:center;
@@ -110,109 +124,105 @@
   .link{color:var(--accent); text-decoration:underline; cursor:pointer}
 </style>
 </head>
-<body>
-<header>
-  <div>
-    <h1>画册管理</h1>
-    <div class="sub" id="hdrSub">手机端 · GitHub 同步</div>
+<body data-page-node-id="az1Z0rVSk1kaXfAL2OymDr">
+<header data-page-node-id="jjHXljFisXVg5S7S49ImNj">
+  <div data-page-node-id="YhZykC6TOZuVCDzudues6Z">
+    <h1 data-page-node-id="PVzzwah10AL4NcUBcNLd5g"><!--pnid:M0sItejg9SbOc0Kb3JGg52-->画册管理</h1>
+    <div data-page-node-id="iurLaQEhe77iskNhxXuOUm" class="sub" id="hdrSub"><!--pnid:6Yv4UyphIVZFflH5YrrmH3-->手机端 · GitHub 同步</div>
   </div>
-  <button class="icon-btn" id="btnSetup">设置</button>
+  <button data-page-node-id="oTy4BmrdAZGPjc5qwVHU6i" class="icon-btn" id="btnSetup"><!--pnid:ZZMZEjasV3NlLWUs0S0ag8-->设置</button>
 </header>
 
-<main>
-  <!-- 连接设置 -->
-  <section class="view active" id="viewSetup">
-    <div class="card">
-      <h2>连接到 GitHub</h2>
-      <p class="hint">第一次需要填一次，之后会存在这台手机上，打开即用。</p>
-      <div id="setupMsg"></div>
-      <label class="field"><span>访问令牌 Token</span>
-        <input type="password" id="cfgToken" placeholder="ghp_... 或 github_pat_..." autocomplete="off">
+<main data-page-node-id="RVTfeAZwKcV5F0RqQdxGVv">
+  <!--pnid:X7uQCYdJ5oMTGg886Dd9Td--><!-- 连接设置 -->
+  <section data-page-node-id="eIWzRLTJYnEcZtC4XyzVLI" class="view active" id="viewSetup">
+    <div data-page-node-id="GVQZtkLtvBzsKey5RCB9XM" class="card">
+      <h2 data-page-node-id="jgfLkHFfZR1BGNwRXbXBTC"><!--pnid:LwDzaQwaYV97OSguyC5oUb-->连接到 GitHub</h2>
+      <p data-page-node-id="9nTfasx9KAySe80FrJyrd2" class="hint"><!--pnid:OhJdqlOSInF7QbaHBMYJzC-->第一次需要填一次，之后会存在这台手机上，打开即用。</p>
+      <div data-page-node-id="aStNUVIUQgwr3aBWm8caNj" id="setupMsg"></div>
+      <label data-page-node-id="eAR8Aw175NgbOIYcW8NTp9" class="field"><span data-page-node-id="GOgBxmTLEgyg2oU2C0Vwu7"><!--pnid:5fBfWTZ5Dv77YTQd8wvu1q-->访问令牌 Token</span>
+        <input data-page-node-id="1gjpb2TLxQ0zpm65UoDk02" autocomplete="off" id="cfgToken" placeholder="ghp_... 或 github_pat_..." type="password">
       </label>
-      <label class="field"><span>用户名 Owner</span>
-        <input type="text" id="cfgOwner" placeholder="David20260617" autocapitalize="off" autocorrect="off">
+      <label data-page-node-id="3qKWh55xw87mvM75sKt4UD" class="field"><span data-page-node-id="xteFByGO3Is54mKtnMz5TE"><!--pnid:xMxonlWtPp06sK4tKV2Msh-->用户名 Owner</span>
+        <input data-page-node-id="AQnCdzc3JnELcF7ETj7acE" autocapitalize="off" autocorrect="off" id="cfgOwner" placeholder="David20260617" type="text">
       </label>
-      <label class="field"><span>仓库名 Repo</span>
-        <input type="text" id="cfgRepo" placeholder="davidandvenus" autocapitalize="off" autocorrect="off">
+      <label data-page-node-id="giHvrWZYiOpl7M4kEA4GnD" class="field"><span data-page-node-id="Mmp5RDSH31tWWbmT0mG3pq"><!--pnid:eRTgtlA1yZle67GNr2NMzY-->仓库名 Repo</span>
+        <input data-page-node-id="vJubxRC2xx5TLKoYjInljA" autocapitalize="off" autocorrect="off" id="cfgRepo" placeholder="davidandvenus" type="text">
       </label>
-      <label class="field"><span>分支 Branch</span>
-        <input type="text" id="cfgBranch" value="main" autocapitalize="off" autocorrect="off">
+      <label data-page-node-id="j7j9nCDPVP93lsIOwucyF9" class="field"><span data-page-node-id="pUjinqseTp6IyUkez2WRdP"><!--pnid:OzTYU52GCJbZBhnEYH3Lir-->分支 Branch</span>
+        <input data-page-node-id="TUt5W5sxYq4mWPuSvZAKis" autocapitalize="off" autocorrect="off" id="cfgBranch" type="text" value="main">
       </label>
-      <button class="btn primary full" id="btnConnect">保存并连接</button>
-      <p class="steps" id="envHint"></p>
-      <p class="steps">
+      <button data-page-node-id="pI9opGDLkG254oSm7WoxAp" class="btn primary full" id="btnConnect"><!--pnid:0RSGQPoB6Y7gr6Q80YRWnk-->保存并连接</button>
+      <p data-page-node-id="VLAD12laPmiEuskxyq2utr" class="steps"><!--pnid:gsg7yDerAS3HN46gJRXqJ7-->
         Token 申请：GitHub → 头像 → Settings → Developer settings → Personal access tokens →
-        <b>Fine-grained tokens</b> → Generate new token，只勾选本仓库的 <b>Contents: Read and write</b>，有效期选 90 天。<br>
-        令牌只存在这台手机的浏览器里，我不会上传到任何地方。<br>
-        <span style="color:var(--danger)">注意：必须在网站部署后的真实网址（https://…）打开本工具，不要用本地文件双击打开，否则浏览器会因跨域限制无法连接 GitHub。</span>
+        <b data-page-node-id="dbb1rZc4CdN5EIR9gEZRfb"><!--pnid:o2bIKyGK7QD1jULzmGCpWx-->Fine-grained tokens</b><!--pnid:nESuZiBfjQuIfEtceiE7A3--> → Generate new token，只勾选本仓库的 <b data-page-node-id="VeHCJOWuimsuj1g7k7jzre"><!--pnid:dVXjT7a3dYmePIXvZKDra1-->Contents: Read and write</b><!--pnid:IWYHFAwTATxgAYwOYlh78M-->，有效期选 90 天。<br data-page-node-id="4XYsB4YBgEfOT6yTu3fI85"><!--pnid:wk3GrT4SGzBdS8XDOyrjhY-->
+        令牌只存在这台手机的浏览器里，我不会上传到任何地方。
       </p>
     </div>
   </section>
 
-  <!-- 作品列表 -->
-  <section class="view" id="viewList">
-    <div id="listMsg"></div>
-    <div class="card">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
-        <h2 style="margin:0">作品 <span id="artCount" style="color:var(--soft);font-weight:400"></span></h2>
-        <button class="icon-btn" id="btnRefresh">刷新</button>
+  <!--pnid:onkQeCXj5pchbxvqfZIStA--><!-- 作品列表 -->
+  <section data-page-node-id="pO6XKtGgghlzRHi0xW7x1k" class="view" id="viewList">
+    <div data-page-node-id="mD6y52ycGpfHhDfSDndvj1" id="listMsg"></div>
+    <div data-page-node-id="SWsUv6fdXTtwLtQ585FRaV" class="card">
+      <div data-page-node-id="SW0lWvR6MLpddIQEHu3E1F" style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px">
+        <h2 data-page-node-id="1THgPOOx8X6FOGsjBnv8z0" style="margin:0"><!--pnid:jJb8tSzm87c2sigIvjZvTb-->作品 <span data-page-node-id="t4WA1L2VfAYZQE6uysogle" id="artCount" style="color:var(--soft); font-weight:400"></span></h2>
+        <button data-page-node-id="R7nvv7NgjptNOE0OlKM94P" class="icon-btn" id="btnRefresh"><!--pnid:P3Oz7u5Y6nHvqG4alcAZ07-->刷新</button>
       </div>
-      <div class="list" id="artList"></div>
-      <div class="btnbar" style="margin-top:16px">
-        <button class="btn" id="btnAdd">+ 新增作品</button>
-        <button class="btn primary" id="btnSaveAll">保存并发布</button>
+      <div data-page-node-id="SRjnuxTYY1WrqleNfJzdUF" class="list" id="artList"></div>
+      <div data-page-node-id="OxkomfYcDttOm5rVJ7R4kU" class="btnbar" style="margin-top:16px">
+        <button data-page-node-id="o8ZMpu5ksxeqMYhTPd98uL" class="btn" id="btnAdd"><!--pnid:NhzfxEJwrjDd6GavSR9QbI-->+ 新增作品</button>
+        <button data-page-node-id="LvAKrGXkgwdQ1uwrJ05KRf" class="btn primary" id="btnSaveAll"><!--pnid:KglRUrshYygj7j8Ibofc42-->保存并发布</button>
       </div>
-      <p class="steps">点一幅作品可改标题、尺寸、价格和图片。改完点“保存并发布”，网站会自动更新（约 1–2 分钟）。</p>
+      <p data-page-node-id="74Y2nb28DFsCqwMkH8nPle" class="steps"><!--pnid:Vu3Y82ginD7kSrkQ1hkTZQ-->点一幅作品可改标题、尺寸、价格和图片。改完点“保存并发布”，网站会自动更新（约 1–2 分钟）。</p>
     </div>
   </section>
 
-  <!-- 编辑作品 -->
-  <section class="view" id="viewEdit">
-    <div class="card">
-      <h2 id="editTitle">编辑作品</h2>
-      <p class="hint" id="editHint"></p>
-      <div class="photo-pick">
-        <div class="photo-preview" id="photoPreview">暂无图片</div>
-        <div class="side">
-          <p>点下面按钮从相册选一张作品照片。会自动压缩到长边 2000px、约 400KB，不占空间。</p>
-          <button class="btn" id="btnPick">选择 / 替换图片</button>
-          <input type="file" id="fileInput" accept="image/*">
-        </div>
+  <!--pnid:QBIrULGDmm0q7j65EqinY4--><!-- 编辑作品 -->
+  <section data-page-node-id="Ep1FMwjCsOhTr14UKAa9nb" class="view" id="viewEdit">
+    <div data-page-node-id="VZMtQEKgxM9ixxvhNyiZZI" class="card">
+      <h2 data-page-node-id="JYmMRmO8MUbfcKu5iaIBIC" id="editTitle"><!--pnid:CVPoxe2RsthQaL89fZMg9P-->编辑作品</h2>
+      <p data-page-node-id="6LJgR8AlaFJhHmTwYqZ8GF" class="hint" id="editHint"></p>
+      <p data-page-node-id="9EJQceO24pgeV4PHJBwsMk" class="photo-tip"><!--pnid:0a8cS3eT64t8McxbkezxIC-->同一幅画可上传 <b data-page-node-id="hSsoMHw1qXpb9D8WQg4iXv"><!--pnid:R4tFobGJCriTwsudosvvRH-->最多 9 张</b><!--pnid:rQ3Q3zAt89Ytr5U2PLC19i-->不同角度照片。第 1 张为封面（列表和未点开时显示）。照片会自动压缩到长边 2000px、约 400KB。</p>
+      <div data-page-node-id="dsJOLlZBrxrLq2h7HXSpic" class="photo-grid" id="photoGrid"></div>
+      <div data-page-node-id="TYH2frEyFYyuOaRMA2siz3" class="btnbar">
+        <button data-page-node-id="9unm6NpqHAxIN1f56Ymqvv" class="btn" id="btnPick"><!--pnid:UdvylfmAyBiwdxd88fDZvV-->+ 添加照片</button>
+        <input data-page-node-id="tSO8m8k3xhVnA3cYo1vVYH" accept="image/*" id="fileInput" multiple type="file">
       </div>
 
-      <label class="field"><span>中文标题</span><input type="text" id="fTitleZh"></label>
-      <label class="field"><span>英文标题</span><input type="text" id="fTitleEn"></label>
-      <div class="row">
-        <label class="field"><span>尺寸（厘米）</span><input type="text" id="fSizeCm" placeholder="30 × 60 cm"></label>
-        <label class="field"><span>尺寸（英寸）</span><input type="text" id="fSizeIn" placeholder="12 × 24 in"></label>
+      <label data-page-node-id="tZJxBcyTotMUO2K6g5Mjhh" class="field"><span data-page-node-id="GswvCVKnUq87js31nOwayq"><!--pnid:6tHC4jjHzyPqmdecH3U2Ur-->中文标题</span><input data-page-node-id="o5lynahUpWSxlKExJTRf2X" id="fTitleZh" type="text"></label>
+      <label data-page-node-id="0FUph1x6umDena6hsr1YNB" class="field"><span data-page-node-id="crQvFZ5AbgdLkmY5ZzipTz"><!--pnid:bAb5tE3DEwauuwF4DZLCSq-->英文标题</span><input data-page-node-id="LkoeWPc7wj0lJTFUyDL7XD" id="fTitleEn" type="text"></label>
+      <div data-page-node-id="AJHnImnqQL8llDZmMo5r3L" class="row">
+        <label data-page-node-id="wB2yguIVz45lK4XjMu2bkg" class="field"><span data-page-node-id="WDYgKlWo3Ld9Qw4HOkGqC4"><!--pnid:l668LzKY5OK9mrRclPhyTr-->尺寸（厘米）</span><input data-page-node-id="oOHckPqmBATSGNM2hAdNfy" id="fSizeCm" placeholder="30 × 60 cm" type="text"></label>
+        <label data-page-node-id="2yZVwdIVx3PTSxRXvue66N" class="field"><span data-page-node-id="ibIFGjLIpm3UtSmU0Qvdx1"><!--pnid:jTfVCc39WYvZlzbVrSHpWY-->尺寸（英寸）</span><input data-page-node-id="3hDNAOcEIBj7M1xXDmoYXo" id="fSizeIn" placeholder="12 × 24 in" type="text"></label>
       </div>
-      <div class="row">
-        <label class="field"><span>价格（美元，留空=面议）</span><input type="number" id="fPrice" min="0" step="1"></label>
-        <label class="field"><span>年份</span><input type="text" id="fYear"></label>
+      <div data-page-node-id="qiH6zQgjH5YjZTlxADyEok" class="row">
+        <label data-page-node-id="zUEzgJm8IuQo4j5gJEcmte" class="field"><span data-page-node-id="ZPv50NQYmltUoDWUEk0BFg"><!--pnid:tUnDqMLnURWoOQIboYgIaX-->价格（美元，留空=面议）</span><input data-page-node-id="phc1Qgn0GhuEXQs1CCuGzt" id="fPrice" min="0" step="1" type="number"></label>
+        <label data-page-node-id="hCdskMtTY8v0WH4DL89b9o" class="field"><span data-page-node-id="RTscLs813ONlaMEZDcGZfY"><!--pnid:8RaPt8axe6z8l4ZGYB5US1-->年份</span><input data-page-node-id="iH10W3C7fL4V4xCBPDD3Qo" id="fYear" type="text"></label>
       </div>
-      <label class="field"><span>分类</span>
-        <select id="fCategory">
-          <option value="abstract">抽象</option>
-          <option value="landscape">风景</option>
-          <option value="stilllife">静物</option>
-          <option value="portrait">人物</option>
+      <label data-page-node-id="aRuEjQj5B2AWVuSgZBIqI3" class="field"><span data-page-node-id="yRK6WHnHw4oFfaB1yENevu"><!--pnid:WWeUNsWHD7KNmGnwt1XWO2-->分类</span>
+        <select data-page-node-id="zyHrowi1G4cNqdfcive0ya" id="fCategory">
+          <option data-page-node-id="DoVsAiONj71uLpNhLiQwXI" value="abstract"><!--pnid:s3BIHoGBRamHvMfUHElm9Y-->抽象</option>
+          <option data-page-node-id="5Y0Hb9MmVJwA554Ewh4Gmq" value="landscape"><!--pnid:uUjCfWWfkvR9oIqA5J0Yh1-->风景</option>
+          <option data-page-node-id="fX4ZTf90fhsnktuqKvr5Mp" value="stilllife"><!--pnid:xTPSsyLoTOC4ElGFUkWWj4-->静物</option>
+          <option data-page-node-id="TiAOnWZUazHDDQtvSL7bkO" value="portrait"><!--pnid:O9UQioynPXAFUxPrM9Obmf-->人物</option>
         </select>
       </label>
-      <label class="field"><span>中文介绍</span><textarea id="fDescZh"></textarea></label>
-      <label class="field"><span>英文介绍</span><textarea id="fDescEn"></textarea></label>
+      <label data-page-node-id="bQ0RwRvASgv1qGmHat0wjY" class="field"><span data-page-node-id="HQK2SSIRdFH740mSvrViJd"><!--pnid:bEh2M317m3j0Ukk6LFggDf-->中文介绍</span><textarea data-page-node-id="LuiQsnf55SiI0UCvjOIjT7" id="fDescZh"></textarea></label>
+      <label data-page-node-id="AeHX0Cdt6K4LLNJ3GZgO9e" class="field"><span data-page-node-id="PDBhgMUQPmPRUl14gDk8xj"><!--pnid:iDBsPbUylYjSxMSR5BtXTv-->英文介绍</span><textarea data-page-node-id="IdHEsEG2kk2gEk1TutXX1z" id="fDescEn"></textarea></label>
 
-      <div class="btnbar">
-        <button class="btn" id="btnBack">返回列表</button>
-        <button class="btn danger" id="btnDelete">删除这幅</button>
+      <div data-page-node-id="JRJAB3rjAec6Fyp1AGARqI" class="btnbar">
+        <button data-page-node-id="0V5uET0MkD97enBJh7B373" class="btn" id="btnBack"><!--pnid:2QOGkE9hTEVZ8cRo1fKdJ0-->返回列表</button>
+        <button data-page-node-id="19m1XVAisCS73uPJQ9YfJg" class="btn danger" id="btnDelete"><!--pnid:o4A0g3lBWD0Q7qETSkS8iH-->删除这幅</button>
       </div>
     </div>
-    <div class="bar"><button class="btn primary full" id="btnApply">保存这一幅</button></div>
+    <div data-page-node-id="PVWVkJ3d7TkFYqRbj0hHo6" class="bar"><button data-page-node-id="zNjPMnvthdUnZJZMjj283k" class="btn primary full" id="btnApply"><!--pnid:kskxLCWdmcmALW67bZyIkA-->保存这一幅</button></div>
   </section>
 </main>
 
-<div class="status" id="status"></div>
+<div data-page-node-id="zm430Mjj3Y7KWrRSpuyfQA" class="status" id="status"></div>
 
-<script>
+<script data-page-node-id="VUZL5NjUf4rTC2KbpHkRDx" data-pnid-children="2tYCZ93Qqzd4G6ykA3foC9">
 (function(){
   'use strict';
 
@@ -220,10 +230,11 @@
   var STORE='oilAdminCfg';
   var cfg={token:'',owner:'David20260617',repo:'davidandvenus',branch:'main'};
   var artworks=[];        // 当前作品数据
-  var pendingImgs={};     // index -> base64（待上传的新图）
+  var editPhotos=[];      // 当前编辑作品的照片列表 [{path, b64}]；path 为仓库已有路径，b64 为待上传新图
   var editIndex=-1;       // 正在编辑的序号，-1 为新增
   var srcText='';         // data.js 原文
   var rawCache={};        // path -> dataURL 预览缓存
+  var MAX_PHOTOS=9;       // 每幅作品最多照片数
 
   // ---------- 工具 ----------
   function showStatus(msg,spin){
@@ -247,19 +258,6 @@
     for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
     return new TextDecoder().decode(bytes);
   }
-  // 从 data.js 源码里取出 ARTWORKS 数组。注意 new Function 返回的是包装对象，
-  // 必须取 .ARTWORKS 才是数组——直接把包装对象当数组会误判为“格式异常”。
-  function parseArtworks(src){
-    var obj;
-    try{
-      obj=new Function(src+'\nreturn {ARTWORKS:ARTWORKS};')();
-    }catch(e){
-      throw new Error('data.js 语法错误：'+e.message);
-    }
-    var arr=obj&&obj.ARTWORKS;
-    if(!Array.isArray(arr)) throw new Error('作品数据格式异常：ARTWORKS 不是数组');
-    return arr;
-  }
   function view(name){
     ['Setup','List','Edit'].forEach(function(v){$('view'+v).classList.toggle('active',v===name)});
     window.scrollTo(0,0);
@@ -274,26 +272,19 @@
       'X-GitHub-Api-Version':'2022-11-28'
     };
     if(opts.body) headers['Content-Type']='application/json';
-    var ctrl=(typeof AbortController!=='undefined')?new AbortController():null;
-    var timer=ctrl?setTimeout(function(){ctrl.abort()},20000):null;
     var res, text;
     try{
-      var init={method:opts.method||'GET',headers:headers,body:opts.body};
-      if(ctrl) init.signal=ctrl.signal;
-      res=await fetch('https://api.github.com'+path,init);
+      res=await fetch('https://api.github.com'+path,{method:opts.method||'GET',headers:headers,body:opts.body});
       text=await res.text();
     }catch(e){
-      if(e&&e.name==='AbortError') throw new Error('连接 GitHub 超时（20 秒）。国内访问 api.github.com 常不稳定，请切换网络或用代理后重试。');
-      throw new Error('连不上 GitHub：'+((e&&e.message)||'网络错误')+'。请检查网络后重试。');
-    }finally{
-      if(timer) clearTimeout(timer);
+      throw new Error('连不上 GitHub（网络问题）。请检查手机网络后重试。');
     }
     var data; try{data=JSON.parse(text)}catch(e){data=text}
     if(!res.ok){
       var m=(data&&data.message)||text||res.status;
-      if(res.status===401) m='令牌无效或已过期（401）。请到“设置”换一个新的 Token。';
-      if(res.status===403) m='没有权限（403）：Token 未勾选本仓库的 Contents 读写，或请求次数超限。';
-      if(res.status===404) m='找不到仓库或文件（404）。请核对用户名、仓库名，以及文件是否已在仓库里。';
+      if(res.status===401) m='令牌无效或已过期，请到“设置”换一个新的 Token。';
+      if(res.status===403) m='没有权限（Token 未勾选 Contents 读写，或请求次数超限）。';
+      if(res.status===404) m='找不到仓库或文件，请到“设置”核对用户名和仓库名。';
       throw new Error(m);
     }
     return data;
@@ -317,7 +308,13 @@
       if(c==='[')depth++;
       else if(c===']'){
         depth--;
-        if(depth===0) return src.slice(0,open)+JSON.stringify(arr,null,2)+src.slice(i+1);
+        if(depth===0){
+          // 剔除下划线开头的临时字段（_i / _photos），不写进 data.js
+          var clean=arr.map(function(o){
+            var x={};Object.keys(o).forEach(function(k){if(k.charAt(0)!=='_')x[k]=o[k]});return x;
+          });
+          return src.slice(0,open)+JSON.stringify(clean,null,2)+src.slice(i+1);
+        }
       }
     }
     throw new Error('data.js 数组括号不匹配');
@@ -348,29 +345,32 @@
     });
   }
 
-  async function loadData(errView){
-    errView=errView||'setup';
-    showStatus('正在读取作品数据（js/data.js）…',true);
+  async function loadData(){
+    showStatus('正在读取作品数据…',true);
     try{
       var f=await gh(repoPath('js/data.js'));
       srcText=fromB64(f.content);
-      artworks=parseArtworks(srcText);
-      pendingImgs={};
+      var probe=new Function(srcText+'\nreturn {ARTWORKS:ARTWORKS};');
+      artworks=probe()||[];
+      editPhotos=[];
+      if(!Array.isArray(artworks)) throw new Error('作品数据格式异常');
       hideStatus();
       return true;
-    }catch(e){
-      hideStatus();
-      // 错误必须显示在用户当前所在的视图，否则看起来像“没反应”
-      msg(errView,esc(e.message),'err');
-      return false;
-    }
+    }catch(e){hideStatus();msg('list',esc(e.message),'err');return false}
   }
 
   // ---------- 列表 ----------
-  function imgSrc(a){
-    if(pendingImgs[a._i]) return 'data:image/jpeg;base64,'+pendingImgs[a._i];
+  // 取作品封面：优先编辑中/待上传的第 1 张，其次仓库里已存的图
+  function coverSrc(a){
+    var p=a._photos&&a._photos[0];
+    if(p) return p.b64?('data:image/jpeg;base64,'+p.b64):(rawCache[p.path]||'');
     if(rawCache[a.image]) return rawCache[a.image];
     return '';
+  }
+  function photoCount(a){
+    if(a._photos) return a._photos.length;
+    if(Array.isArray(a.images)&&a.images.length) return a.images.length;
+    return a.image?1:0;
   }
   function renderList(){
     $('artCount').textContent='('+artworks.length+')';
@@ -379,15 +379,17 @@
     var html='';
     for(var i=0;i<artworks.length;i++){
       var a=artworks[i];a._i=i;
-      var src=imgSrc(a);
+      var src=coverSrc(a);
       var thumb=src
         ? '<img src="'+src+'" alt="" loading="lazy">'
         : '🖼';
       var price=a.price?('$'+a.price):'价格面议';
+      var n=photoCount(a);
+      var newTag=(a._photos&&a._photos.some(function(p){return !!p.b64}))?' · 有新照片':'';
       html+='<div class="item" data-i="'+i+'">'
         +'<div class="thumb">'+thumb+'</div>'
         +'<div class="meta"><div class="t">'+esc(a.titleZh||a.titleEn||'未命名')+'</div>'
-        +'<div class="s">'+esc(a.sizeCm||'')+' · '+esc(price)+(pendingImgs[i]?' · 有新图片':'')+'</div></div>'
+        +'<div class="s">'+esc(a.sizeCm||'')+' · '+esc(price)+' · '+n+' 张'+newTag+'</div></div>'
         +'<div class="badge">'+catName(a.category)+'</div></div>';
     }
     box.innerHTML=html;
@@ -398,18 +400,30 @@
   function catName(c){return {abstract:'抽象',landscape:'风景',stilllife:'静物',portrait:'人物'}[c]||c||'其他'}
 
   // 异步抓取图片预览（用 API 拿 base64，避免 raw 域名访问问题）
+  function fetchThumb(path,cb){
+    if(!path||rawCache[path]){if(cb)cb();return}
+    gh(repoPath(path)).then(function(f){
+      var mime=(path.split('.').pop()||'jpg').toLowerCase();
+      rawCache[path]='data:image/'+(mime==='svg'?'svg+xml':(mime==='png'?'png':'jpeg'))+';base64,'+f.content;
+      if(cb)cb();
+    }).catch(function(){if(cb)cb()});
+  }
   function loadThumbs(){
+    var done=function(){renderList()};
+    var pending=0,total=0;
     for(var i=0;i<artworks.length;i++){
-      (function(idx){
-        var a=artworks[idx];
-        if(!a.image||pendingImgs[idx]||rawCache[a.image])return;
-        gh(repoPath(a.image)).then(function(f){
-          var mime=(a.image.split('.').pop()||'svg').toLowerCase();
-          rawCache[a.image]='data:image/'+(mime==='svg'?'svg+xml':mime)+';base64,'+f.content;
-          renderList();
-        }).catch(function(){});
-      })(i);
+      var a=artworks[i];
+      // 编辑中有新图则跳过封面抓取
+      if(a._photos&&a._photos[0]&&a._photos[0].b64) continue;
+      var cover=a.image||((a.images&&a.images[0])||'');
+      if(cover&&!rawCache[cover]){total++;fetchThumb(cover,done)}
+      // 同时预加载其余照片，编辑时网格可立即显示
+      var list=Array.isArray(a.images)?a.images:(a.image?[a.image]:[]);
+      for(var j=0;j<list.length;j++){
+        if(list[j]!==cover&&!rawCache[list[j]]){total++;fetchThumb(list[j],done)}
+      }
     }
+    if(total===0)renderList();
   }
 
   // ---------- 编辑 ----------
@@ -420,7 +434,7 @@
       sizeCm:'',sizeIn:'',price:'',category:'abstract',descZh:'',descEn:''
     };
     $('editTitle').textContent=i>=0?'编辑作品':'新增作品';
-    $('editHint').textContent=i>=0?('第 '+(i+1)+' 幅 · '+esc(a.image||'未设置图片')):'填好信息后点底部按钮保存';
+    $('editHint').textContent=i>=0?('第 '+(i+1)+' 幅'):'填好信息后点底部按钮保存';
     $('fTitleZh').value=a.titleZh||'';
     $('fTitleEn').value=a.titleEn||'';
     $('fSizeCm').value=a.sizeCm||'';
@@ -430,8 +444,14 @@
     $('fCategory').value=a.category||'abstract';
     $('fDescZh').value=a.descZh||'';
     $('fDescEn').value=a.descEn||'';
-    var src=imgSrc(a);
-    $('photoPreview').innerHTML=src?'<img src="'+src+'">':'暂无图片';
+    // 照片列表：优先已编辑中的，其次已保存的 images，最后回退到 image 单图
+    if(a._photos){
+      editPhotos=a._photos.slice();
+    }else{
+      var paths=Array.isArray(a.images)&&a.images.length?a.images.slice():(a.image?[a.image]:[]);
+      editPhotos=paths.map(function(p){return {path:p,b64:''}});
+    }
+    renderPhotoGrid();
     $('btnDelete').style.display=i>=0?'inline-flex':'none';
     view('Edit');
   }
@@ -448,8 +468,42 @@
     a.descZh=$('fDescZh').value.trim();
     a.descEn=$('fDescEn').value.trim();
     a.medium=a.medium||'布面油画 / Oil on canvas';
+    a._photos=editPhotos.slice();
     if(!a.titleZh&&!a.titleEn){a.titleZh='未命名作品';a.titleEn='Untitled'}
     return a;
+  }
+
+  // 渲染多图网格
+  function renderPhotoGrid(){
+    var grid=$('photoGrid');
+    var html='';
+    for(var i=0;i<editPhotos.length;i++){
+      var p=editPhotos[i];
+      var src=p.b64?('data:image/jpeg;base64,'+p.b64):(rawCache[p.path]||'');
+      html+='<div class="photo-slot">'
+        +(src?'<img src="'+src+'" alt="">':'🖼')
+        +(i===0?'<span class="cover-tag">封面</span>':'<button class="set-cover" data-cover="'+i+'">设为封面</button>')
+        +'<span class="idx">'+(i+1)+'</span>'
+        +'<button class="del" data-del="'+i+'" aria-label="删除">×</button>'
+        +'</div>';
+    }
+    if(editPhotos.length<MAX_PHOTOS){
+      html+='<div class="photo-add" id="photoAdd"><span class="plus">+</span><span>添加照片</span></div>';
+    }
+    grid.innerHTML=html;
+    var add=$('photoAdd');
+    if(add) add.onclick=function(){$('fileInput').click()};
+    Array.prototype.forEach.call(grid.querySelectorAll('[data-del]'),function(btn){
+      btn.onclick=function(){editPhotos.splice(parseInt(btn.getAttribute('data-del'),10),1);renderPhotoGrid()};
+    });
+    Array.prototype.forEach.call(grid.querySelectorAll('[data-cover]'),function(btn){
+      btn.onclick=function(){
+        var k=parseInt(btn.getAttribute('data-cover'),10);
+        var item=editPhotos.splice(k,1)[0];
+        editPhotos.unshift(item);
+        renderPhotoGrid();
+      };
+    });
   }
 
   async function compress(file){
@@ -488,51 +542,48 @@
     cfg.owner=$('cfgOwner').value.trim();
     cfg.repo=$('cfgRepo').value.trim();
     cfg.branch=$('cfgBranch').value.trim()||'main';
-    // 受限环境（隐私模式/预览沙箱）可能禁用 localStorage，不能让它中断连接流程
-    try{localStorage.setItem(STORE,JSON.stringify(cfg))}catch(e){}
+    localStorage.setItem(STORE,JSON.stringify(cfg));
   }
 
   $('btnConnect').onclick=async function(){
-    var btn=this;
     saveCfg();
     if(!cfg.token||!cfg.owner||!cfg.repo){msg('setup','请填全令牌、用户名和仓库名。','err');return}
-    btn.disabled=true;
-    btn.textContent='连接中…';
-    msg('setup','','');
+    this.disabled=true;
+    showStatus('正在验证连接…',true);
     try{
-      var ok=await loadData('setup');
+      await gh('/repos/'+cfg.owner+'/'+cfg.repo);
       hideStatus();
-      if(ok){
-        $('hdrSub').textContent=cfg.owner+'/'+cfg.repo;
-        view('List');
-        renderList();
-        loadThumbs();
-      }
-      // 失败时 loadData 已把错误显示在设置页，这里不用做事
-    }catch(e){
-      hideStatus();
-      msg('setup',esc(e.message||String(e)),'err');
-    }
-    btn.disabled=false;
-    btn.textContent='保存并连接';
+      $('hdrSub').textContent=cfg.owner+'/'+cfg.repo;
+      var ok=await loadData();
+      if(ok){view('List');renderList();loadThumbs()}
+    }catch(e){hideStatus();msg('setup',esc(e.message),'err')}
+    this.disabled=false;
   };
   $('btnSetup').onclick=function(){loadCfg();view('Setup')};
   $('btnRefresh').onclick=async function(){
-    var ok=await loadData('list');if(ok){renderList();loadThumbs();msg('list','已刷新','ok')}
+    var ok=await loadData();if(ok){renderList();loadThumbs();msg('list','已刷新','ok')}
   };
   $('btnAdd').onclick=function(){openEdit(-1)};
   $('btnBack').onclick=function(){view('List');renderList()};
   $('btnPick').onclick=function(){$('fileInput').click()};
   $('fileInput').onchange=async function(){
-    var file=this.files&&this.files[0];if(!file)return;
-    showStatus('正在压缩照片…',true);
+    var picked=Array.prototype.slice.call(this.files||[]);
+    if(!picked.length)return;
+    var room=MAX_PHOTOS-editPhotos.length;
+    if(room<=0){showStatus('这幅已有 '+MAX_PHOTOS+' 张照片，先删掉一张再加。',false);setTimeout(hideStatus,2600);this.value='';return}
+    if(picked.length>room){showStatus('最多 '+MAX_PHOTOS+' 张，本次只添加前 '+room+' 张。',false);setTimeout(hideStatus,2600)}
+    picked=picked.slice(0,room);
+    showStatus('正在压缩 '+picked.length+' 张照片…',true);
+    var added=0;
     try{
-      var b64=await compress(file);
-      var target=editIndex>=0?editIndex:artworks.length;
-      pendingImgs[target]=b64;
-      $('photoPreview').innerHTML='<img src="data:image/jpeg;base64,'+b64+'">';
+      for(var i=0;i<picked.length;i++){
+        var b64=await compress(picked[i]);
+        editPhotos.push({path:'',b64:b64});
+        added++;
+      }
+      renderPhotoGrid();
       hideStatus();
-      showStatus('照片已就绪，记得点“保存这一幅”',false);
+      showStatus('已添加 '+added+' 张，记得点“保存这一幅”',false);
       setTimeout(hideStatus,1800);
     }catch(e){hideStatus();showStatus('照片处理失败：'+(e.message||'请选择 JPG/PNG 图片'),false);setTimeout(hideStatus,3000)}
     this.value='';
@@ -541,6 +592,7 @@
     var a=collectEdit();
     if(editIndex>=0) artworks[editIndex]=a;
     else artworks.push(a);
+    editPhotos=[];
     msg('list','已保存修改，点“保存并发布”同步到网站。','ok');
     view('List');renderList();
   };
@@ -548,34 +600,45 @@
     if(editIndex<0)return;
     if(!confirm('确定删除这幅作品？删除后需点“保存并发布”才会生效。'))return;
     artworks.splice(editIndex,1);
-    var shifted={};
-    Object.keys(pendingImgs).forEach(function(k){
-      var n=Number(k);if(n>editIndex)shifted[n-1]=pendingImgs[k];else if(n<editIndex)shifted[n]=pendingImgs[k];
-    });
-    pendingImgs=shifted;
+    editPhotos=[];
     view('List');renderList();
   };
   $('btnSaveAll').onclick=async function(){
     var files=[],hasImg=false;
-    for(var k in pendingImgs){
-      if(!pendingImgs[k])continue;
-      var idx=Number(k);
-      if(!artworks[idx])continue;
-      var name='painting-'+String(idx+1).padStart(2,'0')+'.jpg';
-      artworks[idx].image='images/'+name;
-      files.push({path:'images/'+name,content:pendingImgs[k],encoding:'base64'});
-      hasImg=true;
+    // 为每幅作品整理照片：已有的保留路径，新图上传后写入 images 数组
+    for(var i=0;i<artworks.length;i++){
+      var a=artworks[i];
+      var photos=a._photos;
+      if(!photos||!photos.length){
+        // 没有编辑过：确保 data.js 里也有 images 数组（与前端一致）
+        var keep=Array.isArray(a.images)&&a.images.length?a.images:(a.image?[a.image]:[]);
+        a.images=keep.slice();
+        continue;
+      }
+      var paths=[];
+      for(var j=0;j<photos.length;j++){
+        var p=photos[j];
+        if(p.b64){
+          var name='painting-'+String(i+1).padStart(2,'0')+'-'+(j+1)+'.jpg';
+          files.push({path:'images/'+name,content:p.b64,encoding:'base64'});
+          paths.push('images/'+name);
+          hasImg=true;
+        }else if(p.path){
+          paths.push(p.path);
+        }
+      }
+      a.images=paths;             // 多角度照片数组（最多 9 张）
+      a.image=paths[0]||a.image;  // 封面 = 第 1 张，保持旧字段兼容
     }
     files.push({path:'js/data.js',content:replaceArtworks(srcText,artworks),encoding:'utf-8'});
     this.disabled=true;
     showStatus('正在提交到 GitHub…',true);
     try{
       await commitAll(files,'update artworks from phone'+(hasImg?' (with images)':''));
-      pendingImgs={};
       var f=await gh(repoPath('js/data.js'));
       srcText=fromB64(f.content);
-      artworks=parseArtworks(srcText);
-      renderList();
+      artworks=new Function(srcText+'\nreturn {ARTWORKS:ARTWORKS};')();
+      renderList();loadThumbs();
       hideStatus();
       msg('list','发布成功！约 1–2 分钟后网站更新。','ok');
       showStatus('发布成功，网站正在更新',false);
@@ -594,11 +657,6 @@
   }catch(e){}
 
   loadCfg();
-  // 环境自检：本地文件打开会被浏览器 CORS 拦截，提前告知
-  if(location.protocol==='file:'){
-    $('envHint').innerHTML='<div class="notice err">当前是本地文件方式打开（file://），浏览器不允许连接 GitHub。请把 admin.html 传到仓库、用部署后的 https 网址打开。</div>';
-    $('btnConnect').disabled=true;
-  }
 })();
 </script>
 </body>
