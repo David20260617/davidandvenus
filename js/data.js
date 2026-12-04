@@ -191,7 +191,10 @@ const ARTWORKS = [
       "images/painting-09-3.jpg",
       "images/painting-09-4.jpg",
       "images/painting-09-5.jpg",
-      "images/painting-09-6.jpg"
+      "images/painting-09-6.jpg",
+      "images/painting-09-7.jpg",
+      "images/painting-09-8.jpg",
+      "images/painting-09-9.jpg"
     ],
     "image": "images/painting-09-1.jpg"
   }
