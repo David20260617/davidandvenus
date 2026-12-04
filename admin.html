@@ -351,7 +351,7 @@
       var f=await gh(repoPath('js/data.js'));
       srcText=fromB64(f.content);
       var probe=new Function(srcText+'\nreturn {ARTWORKS:ARTWORKS};');
-      artworks=probe()||[];
+      artworks=probe().ARTWORKS||[];
       editPhotos=[];
       if(!Array.isArray(artworks)) throw new Error('作品数据格式异常');
       hideStatus();
@@ -637,7 +637,7 @@
       await commitAll(files,'update artworks from phone'+(hasImg?' (with images)':''));
       var f=await gh(repoPath('js/data.js'));
       srcText=fromB64(f.content);
-      artworks=new Function(srcText+'\nreturn {ARTWORKS:ARTWORKS};')();
+      artworks=new Function(srcText+'\nreturn {ARTWORKS:ARTWORKS};')().ARTWORKS||[];
       renderList();loadThumbs();
       hideStatus();
       msg('list','发布成功！约 1–2 分钟后网站更新。','ok');
