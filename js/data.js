@@ -116,16 +116,24 @@ const ARTWORKS = [
     "descEn": "gainst a deep blue night, a woman in a white backless gown walks away into the scene; a piano corner and geometric walls linger in shadow as slanting light cuts across, her silent back leaving an unsolved riddle like a game of chess."
   },
   {
-    "image": "images/hero-butchart-garden-oil-painting.jpg",
+    "image": "images/painting-05-1.jpg",
     "images": [
-      "images/hero-butchart-garden-oil-painting.jpg"
+      "images/painting-05-1.jpg",
+      "images/painting-05-2.jpg",
+      "images/painting-05-3.jpg",
+      "images/painting-05-4.jpg",
+      "images/painting-05-5.jpg",
+      "images/painting-05-6.jpg",
+      "images/painting-05-7.jpg",
+      "images/painting-05-8.jpg",
+      "images/painting-05-9.jpg"
     ],
     "titleZh": "宝翠之春",
     "titleEn": "Spring Paths in Butchart Gardens",
     "year": "2024",
     "medium": "布面油画 / Oil on canvas",
-    "sizeCm": "50 × 40 cm",
-    "sizeIn": "19.7 × 15.7 in",
+    "sizeCm": "50W × 40H cm",
+    "sizeIn": "19.7W × 15.7H in",
     "price": 620,
     "category": "landscape",
     "descZh": "画面以俯瞰视角展开宝翠花园：大片浓绿草坪之间，白色小径蜿蜒曲折，圆整的灌木与高耸的柏树错落点缀，粉、红、淡紫的花带沿路铺开。色块明快、轮廓概括，把园林的层次与春日的葱郁收入一帧，如从高处望去的一段闲庭信步。",
