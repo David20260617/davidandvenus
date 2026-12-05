@@ -174,17 +174,25 @@ const ARTWORKS = [
   {
     "titleZh": "红樱满枝",
     "titleEn": "Crimson Beads Amid Green Leaves",
-    "sizeCm": "30 x 60 cm",
-    "sizeIn": "12 x 24 in",
+    "sizeCm": "30W x 60H cm",
+    "sizeIn": "12W x 24H in",
     "price": 680,
     "year": "2020",
     "category": "landscape",
     "descZh": "浓绿枝叶间，樱桃缀满枝干。果实饱满莹润，深紫透红，高光剔透，鲜活欲滴。写实笔触捕捉自然光感，绿叶层次丰富，生机盎然，寓意珍贵圆满。",
     "descEn": "Clusters of cherries hang heavy among lush foliage. The plump fruits glow with deep purple and crimson hues, with crisp highlights rendering them juicy and inviting. Executed in a realistic style, the work captures natural light and rich layers of green, brimming with vitality, a symbol of preciousness and fulfilment.",
     "medium": "布面油画 / Oil on canvas",
-    "image": "images/painting-08.jpg",
+    "image": "images/painting-08-1.jpg",
     "images": [
-      "images/painting-08.jpg"
+      "images/painting-08-1.jpg",
+      "images/painting-08-2.jpg",
+      "images/painting-08-3.jpg",
+      "images/painting-08-4.jpg",
+      "images/painting-08-5.jpg",
+      "images/painting-08-6.jpg",
+      "images/painting-08-7.jpg",
+      "images/painting-08-8.jpg",
+      "images/painting-08-9.jpg"
     ]
   },
   {
