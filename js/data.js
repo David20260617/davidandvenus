@@ -49,7 +49,12 @@ const ARTWORKS = [
       "images/peach-still-life-oil-painting.jpg",
       "images/peach-still-life-detail-1.jpg",
       "images/peach-still-life-detail-2.jpg",
-      "images/peach-still-life-detail-3.jpg"
+      "images/peach-still-life-detail-3.jpg",
+      "images/painting-01-5.jpg",
+      "images/painting-01-6.jpg",
+      "images/painting-01-7.jpg",
+      "images/painting-01-8.jpg",
+      "images/painting-01-9.jpg"
     ],
     "titleZh": "红晕初绽",
     "titleEn": "First Blush",
