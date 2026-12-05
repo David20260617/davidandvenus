@@ -197,6 +197,30 @@ const ARTWORKS = [
       "images/painting-09-9.jpg"
     ],
     "image": "images/painting-09-1.jpg"
+  },
+  {
+    "titleZh": "春枝",
+    "titleEn": "A Branch of Spring",
+    "sizeCm": "60W x 80H cm",
+    "sizeIn": "23.6W x 31.4H in",
+    "price": 1080,
+    "year": "2022",
+    "category": "landscape",
+    "descZh": "粉白的花簇沿深色枝桠舒展开来，浓绿的叶影在花间闪动。光线穿过枝叶，把春日的轻盈与朦胧留在画布上。",
+    "descEn": "Pale pink and white blossoms unfold along dark branches, while deep green leaves shimmer between them. Light filters through the foliage, preserving the lightness and softness of spring on canvas.",
+    "medium": "布面油画 / Oil on canvas",
+    "images": [
+      "images/painting-10-1.jpg",
+      "images/painting-10-2.jpg",
+      "images/painting-10-3.jpg",
+      "images/painting-10-4.jpg",
+      "images/painting-10-5.jpg",
+      "images/painting-10-6.jpg",
+      "images/painting-10-7.jpg",
+      "images/painting-10-8.jpg",
+      "images/painting-10-9.jpg"
+    ],
+    "image": "images/painting-10-1.jpg"
   }
 ];
 
